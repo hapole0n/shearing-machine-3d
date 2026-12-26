@@ -29,6 +29,7 @@ LOOK = {
     "link": ((.10, .17, .38), .0, .5, 2), "lever": ((.20, .09, .48), .10, .08, 0), "handle": ((.42, .20, .08), .05, .15, 1),
     "hold_down": ((.62, .20, .47), .08, .08, 0), "bolt": ((.80, .56, .16), .45, .12, 0), "nut": ((.80, .56, .16), .45, .12, 0),
     "washer": ((.70, .70, .70), .5, .10, 0), "sheet": ((.66, .70, .74), .40, .16, 3),
+    "line": ((.95, .95, .90), .0, .5, 0),
 }
 KINDS = list(LOOK)
 
@@ -85,13 +86,33 @@ def scene(lever=0.0, sheet=None, spread=0.0, d: Design = CORRECTED, lift=0.0):
         T.append(q)
         N.append(_spin(n, args[0], args[1], is_normal=True))
         K.append(np.full(len(t), KINDS.index(kind)))
-    for t, n in sheet or []:
+    more = [(*q, "sheet") for q in sheet or []] + ([(*q, "line") for q in _axes(d, m, p, spread)] if spread > .02 else [])
+    for t, n, kind in more:
         T.append(t)
         N.append(n)
-        K.append(np.full(len(t), KINDS.index("sheet")))
+        K.append(np.full(len(t), KINDS.index(kind)))
     # texture coordinates of wood and denim have to move with their part: position at angle 0
-    U = [t for *_, t, _ in meshes(d)] + [t for t, _ in sheet or []]
+    U = [t for *_, t, _ in meshes(d)] + [q[0] for q in more]
     return np.concatenate(T), np.concatenate(N), np.concatenate(K), np.concatenate(U)
+
+
+def _axes(d: Design, m: lk.Linkage, p: lk.Pose, spread: float):
+    """Thin white rods from every bolt to its nut in the exploded view."""
+    at = {"blade pivot": lk.BLADE_PIVOT, "lever pivot": lk.LEVER_PIVOT, "link, upper": p.top, "link, lower": p.low, "hold-down": (-100.0, 123.0751),
+          "handle": lk.turn(lk.HANDLE_BOLT, lk.LEVER_PIVOT, p.lever), "lower blade 1": (-100.2619, 13.0751), "lower blade 2": (-50.2619, 13.0751)}
+    ends: dict[str, list[float]] = {}
+    for name, kind, _, t, _ in meshes(d):
+        if kind in ("bolt", "nut"):
+            where = name.split(" ", 1)[1]
+            ends.setdefault(where, []).append(float(t[..., 1].mean()) + EXPLODED(name, kind)[1] * spread)
+    for where, (a, b) in ends.items():
+        x, z = at[where]
+        r = .55
+        c = np.array([(x - r, z - r), (x + r, z - r), (x + r, z + r), (x - r, z + r)])
+        for i in range(4):
+            q, w = c[i], c[(i + 1) % 4]
+            g = np.array([[(q[0], a, q[1]), (q[0], b, q[1])], [(w[0], a, w[1]), (w[0], b, w[1])]])
+            yield _grid(g)
 
 
 def EXPLODED(name: str, kind: str) -> tuple[float, float, float]:
@@ -402,6 +423,22 @@ def _smooth(a, first, count, passes, soft):
     return light
 
 
+def _creases(a, strength=.42):
+    """Factor below 1 where two faces meet at an angle or where one piece stands in front of another."""
+    n, d, f = a[..., 7:10], a[..., 10], a[..., 11]
+    n = n / (np.linalg.norm(n, axis=2, keepdims=True) + 1e-9)
+    e = np.zeros(d.shape)
+    for ax in (0, 1):
+        q = np.clip((np.abs(np.diff(n, axis=ax)).max(2) - .22) / .3, 0, 1)
+        jump = np.abs(np.diff(d, axis=ax))
+        q = np.maximum(q, np.clip((jump - 4) / 6, 0, 1))
+        both = np.minimum(*(f[1:], f[:-1]) if ax == 0 else (f[:, 1:], f[:, :-1])) > .5
+        q[both] = 0
+        pad = ((0, 1), (0, 0)) if ax == 0 else ((0, 0), (0, 1))
+        e = np.maximum(e, np.pad(q, pad))
+    return 1 - strength * e * (f < .6)
+
+
 def look_at(target, distance, azimuth, elevation):
     """Azimuth 0 looks at the front side, positive goes around to the right (to the handle)."""
     a, e = math.radians(azimuth), math.radians(elevation)
@@ -410,29 +447,29 @@ def look_at(target, distance, azimuth, elevation):
     return np.array(target, float) - distance * ahead, right, np.cross(right, ahead), ahead
 
 
-def picture(geometry, view, w, h, zoom=.2, spp=4, rays=1, seed=1, passes=4, background=TEAL, floor=FLOOR) -> Image.Image:
-    """view: target, distance, azimuth, elevation. zoom: half of the width of the picture at the distance 1."""
+def picture(geometry, view, w, h, zoom=.2, spp=4, rays=1, seed=1, passes=4, background=TEAL, floor=FLOOR, lamp=-560.0) -> Image.Image:
+    """view: target, distance, azimuth, elevation. zoom: half of the width of the picture at the distance 1. lamp: how far to the right it hangs."""
     T, N, K, U = geometry
     lo, hi = T.min(1), T.max(1)
     order, nlo, nhi, info = _build(lo, hi)
     T, N, K, U = T[order], N[order], K[order], U[order]
     look = np.array([(*LOOK[k][0], *LOOK[k][1:]) for k in KINDS], np.float64)
     cam, right, up, ahead = look_at(*view)
-    # the lamp goes with the camera, to the left and high, so that every view has a bright and a dark side
-    side = -right * 560 + np.array((0, 0, 900.0)) - np.array((ahead[0], ahead[1], 0)) * 520
+    # the lamp goes with the camera and hangs to one side, so that every view has a bright and a dark side
+    side = right * lamp + np.array((0, 0, 900.0)) - np.array((ahead[0], ahead[1], 0)) * 520
     light = np.array((*(side + np.array((-20, -120, 60))), 420.0))
     a = _image(T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0], N.reshape(-1, 9), U[:, 0], U[:, 1], U[:, 2], K, nlo, nhi, info, look,
                cam, right, up, ahead, light, w, h, zoom, spp, rays, floor, seed)
     lit = _smooth(a, 3, 1, passes, 1.6)
     mirror = _smooth(a, 4, 3, 2, 1.2)
     f = a[..., 11:12]
-    c = a[..., :3] * lit * np.array((1.05, 1.0, .95)) + mirror + f * background * np.clip(lit, 0, 1.0)
+    c = (a[..., :3] * lit * np.array((1.05, 1.0, .95)) + mirror) * _creases(a)[..., None] + f * background * np.clip(lit, 0, 1.0)
     c = np.where(c < .7, c, .7 + .3 * (1 - np.exp(-(c - .7) / .3)))
     return Image.fromarray((np.clip(c, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8))
 
 
 # ------------------------------------------------------------------------------------------------------- sheet of metal
-def _grid(p, q, r, s):
+def _grid(p):
     """Two triangles for every cell of a grid of points, with normals from the neighbours."""
     n, m = p.shape[:2]
     a = np.stack([p[:-1, :-1], p[1:, :-1], p[1:, 1:]], 2).reshape(-1, 3, 3)
@@ -448,9 +485,9 @@ def _grid(p, q, r, s):
 def plate(top, t):
     """A sheet of the thickness t below a grid of points: both sides and the four edges."""
     low = top - np.array((0, 0, t))
-    parts = [_grid(top, 0, 0, 0), _grid(low, 0, 0, 0)]
+    parts = [_grid(top), _grid(low)]
     for a, b in ((top[0], low[0]), (top[-1], low[-1]), (top[:, 0], low[:, 0]), (top[:, -1], low[:, -1])):
-        parts.append(_grid(np.stack([a, b]), 0, 0, 0))
+        parts.append(_grid(np.stack([a, b])))
     return np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts])
 
 
