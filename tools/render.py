@@ -122,11 +122,13 @@ def EXPLODED(name: str, kind: str) -> tuple[float, float, float]:
         z = {"hold_down": 0, "lower_blade": 0, "link": 0}.get(kind, 0)
         return (0.0, float(front[kind]), float(z))
     where = name.split(" ", 1)[1]
-    back = {"blade pivot": 60, "lever pivot": 60, "link, upper": 30, "link, lower": 45, "handle": 5, "lower blade 1": 130, "lower blade 2": 130, "hold-down": 60}[where]
-    ahead = {"blade pivot": -95, "lever pivot": -150, "link, upper": -215, "link, lower": -215, "handle": -150, "lower blade 1": -45, "lower blade 2": -45, "hold-down": -235}[where]
-    if kind == "bolt":
+    back = {"blade pivot": 60, "lever pivot": 60, "link, upper": -40, "link, lower": 45, "handle": 25, "lower blade 1": 130, "lower blade 2": 130, "hold-down": 60}[where]
+    ahead = {"blade pivot": -110, "lever pivot": -165, "link, upper": -230, "link, lower": -230, "handle": -165, "lower blade 1": -60, "lower blade 2": -60, "hold-down": -250}[where]
+    if kind == "nut":
         return (0.0, float(back), 0.0)
-    return (0.0, float(ahead - (14 if kind == "nut" else 0)), 0.0) if not (where == "hold-down" and kind == "washer") else (0.0, -60.0, 0.0)
+    if where == "hold-down" and kind == "washer":
+        return (0.0, -60.0, 0.0)
+    return (0.0, float(ahead + (48 if kind == "washer" else 0)), 0.0)
 
 
 # ---------------------------------------------------------------------------------------------------- bounding volumes

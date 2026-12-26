@@ -39,9 +39,9 @@ def hero(i: int) -> dict:
     close = ease((i - TURN * .72) / (DOWN * .5))
     s = min(max((i - TURN) / DOWN, 0.0), 1.0)              # quick to the sheet, slow through the metal
     lever = 24 * ease(i / (TURN * .85)) if i < TURN else 24 - 13 * ease(s / .25) if s < .25 else 11 - 15.5 * (s - .25) / .65 if s < .9 else -4.5 - 5.5 * ease((s - .9) / .1)
-    target = np.array((14, -120, 158)) * (1 - close) + np.array((-6, -122, 51)) * close
+    target = np.array((-24, -120, 146)) * (1 - close) + np.array((-6, -122, 51)) * close
     azimuth = -58 + 210 * q
-    return {"lever": lever, "view": (tuple(target), 1500.0, azimuth, 17 - 2 * close), "zoom": .275 - .167 * close,
+    return {"lever": lever, "view": (tuple(target), 1500.0, azimuth, 17 - 2 * close), "zoom": .29 - .182 * close,
             "fallen": min(max((i - TURN - DOWN) / FALL, 0.0), 1.0), "lamp": -560 + 900 * ease((azimuth - 90) / 55)}
 
 

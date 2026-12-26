@@ -24,11 +24,12 @@ class Design:
     pocket_length: float                       # mm, the lower blade ends at 135.26
     blade_turned: bool                         # the upper blade mounted with its sharp side towards the lower blade
     long_bolt: int                             # length of the bolt that carries the hold-down
+    link_bolt: int                             # length of the bolt between the lever and the link
     slot_offset: float                         # mm between the slot of the hold-down and its bolt, along the machine
 
 
-ORIGINAL = Design("2025", 45.0, 0.0, 130.0, False, 50, 0.295)
-CORRECTED = Design("2026", 50.0, 2.97585, 136.0, True, 55, 0.0)
+ORIGINAL = Design("2025", 45.0, 0.0, 130.0, False, 50, 25, 0.295)
+CORRECTED = Design("2026", 50.0, 2.97585, 136.0, True, 55, 35, 0.0)
 
 
 def base(d: Design = ORIGINAL) -> cq.Workplane:
@@ -191,9 +192,9 @@ def bolt(length: float) -> cq.Workplane:
 
 def nut() -> cq.Workplane:
     """ISO 4034 M10 without the thread."""
-    s = cq.Workplane("XY").polygon(6, 16 / math.cos(math.pi / 6)).extrude(8.4)
-    s = s.intersect(cq.Workplane("XY").circle(9.24).extrude(8.4).edges().chamfer(.9))
-    return s.cut(cq.Workplane("XY").circle(5).extrude(8.4))
+    s = cq.Workplane("XY").polygon(6, 16 / math.cos(math.pi / 6)).extrude(9.5)
+    s = s.intersect(cq.Workplane("XY").circle(9.24).extrude(9.5).edges().chamfer(.9))
+    return s.cut(cq.Workplane("XY").circle(5).extrude(9.5))
 
 
 def washer() -> cq.Workplane:

@@ -85,22 +85,22 @@ def machine(d: Design = CORRECTED, lever: float = 0.0, sheet: float = 0.0) -> li
     ox, oy = p.top[0] - (c * hx - s_ * hy), p.top[1] - (s_ * hx + c * hy)
     out.append(Item("link", "link", "Link", parts.link(d).val().located(_flat(c, s_, 124.7656, oy, -ox)), "link"))
 
-    turned_top = lambda q: lk.turn(q, lk.LEVER_PIVOT, lever)  # noqa: E731
     pivot, lp = lk.BLADE_PIVOT, lk.LEVER_PIVOT
-    # place, plane under the head, length, plane of the washer, plane of the nut, moves with
+    grip = lk.turn(lk.HANDLE_BOLT, lk.LEVER_PIVOT, lever)
+    # every bolt goes in from the front: name, place, plane under the head, length, front of the washer, plane of the nut, moves with
     bolts = [
-        ("blade pivot", pivot, 100.8906, 35, 124.7056, 126.7056, "base"),
-        ("lever pivot", lp, 100.8906, 35, 124.7656, 126.7656, "base"),
-        ("link, upper", p.top, 116.7656, 35, 132.7056, 134.7056, "lever"),
-        ("link, lower", p.low, 116.7656, 35, 132.7056, 134.7056, "blade"),
-        ("handle", turned_top(lk.HANDLE_BOLT), 107.2406, 35, 124.7656, 126.7656, "lever"),
-        ("lower blade 1", (-100.2619, 13.0751), 121.8297 + e, 35, 140.8906, 142.8906, "base"),
-        ("lower blade 2", (-50.2619, 13.0751), 121.8297 + e, 35, 140.8906, 142.8906, "base"),
-        ("hold-down", (-100.0, 123.0751), 100.8906, d.long_bolt, 116.7656, 141.7697 + e, "base"),
+        ("blade pivot", pivot, 126.7056, 35, 126.7056, 100.8906, "base"),
+        ("lever pivot", lp, 126.7656, 35, 126.7656, 100.8906, "base"),
+        ("link, upper", p.top, 134.7056, d.link_bolt, 134.7056, 116.7656, "lever"),
+        ("link, lower", p.low, 134.7056, 35, 134.7056, 116.7656, "blade"),
+        ("handle", grip, 126.7656, 35, 126.7656, 107.2406, "lever"),
+        ("lower blade 1", (-100.2619, 13.0751), 142.8906, 35, 142.8906, 121.8297 + e, "base"),
+        ("lower blade 2", (-50.2619, 13.0751), 142.8906, 35, 142.8906, 121.8297 + e, "base"),
+        ("hold-down", (-100.0, 123.0751), 141.7697 + e, d.long_bolt, 118.7656, 100.8906, "base"),
     ]
-    b, n, w = {q: parts.bolt(q).val() for q in {35, d.long_bolt}}, parts.nut().val(), parts.washer().val()
+    b, n, w = {q: parts.bolt(q).val() for q in {35, d.link_bolt, d.long_bolt}}, parts.nut().val(), parts.washer().val()
     for label, (x, z), head, length, xw, xn, m in bolts:
-        at = lambda px, z=z, x=x: _loc((0, 1, 0), (0, 0, 1), (px, z, -x))  # noqa: E731
+        at = lambda px, z=z, x=x: _loc((0, 0, 1), (0, 1, 0), (px, z, -x))  # noqa: E731, the axis of the bolt points to the back
         out.append(Item(f"bolt {label}", "bolt", f"Bolt ISO 4762 M10 x {length}", b[length].located(at(head)), m))
         out.append(Item(f"washer {label}", "washer", "Washer ISO 7090, 10", w.located(at(xw)), m))
         out.append(Item(f"nut {label}", "nut", "Nut ISO 4034 M10", n.located(at(xn)), m))
