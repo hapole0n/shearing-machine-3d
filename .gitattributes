@@ -1,0 +1,9 @@
+* text=auto eol=lf
+coursework/** -text
+*.sab binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary
+*.stl binary
+*.step text eol=lf
