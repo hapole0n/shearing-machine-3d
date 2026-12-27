@@ -18,6 +18,8 @@ def _write(pattern: str, out: Path, fps: int, hold: float, extra="") -> None:
 
 def mp4(frames: Path):
     out = Path(os.environ.get("SHEAR_RELEASE", ROOT / "build"))
+    if not (frames / "hero").exists():
+        raise SystemExit("no frames, run tools/films.py first")
     _write(str(frames / "hero/%03d.png"), out / "lever_shear_cut.mp4", 12, 1.5)
     _write(str(frames / "explode/%03d.png"), out / "lever_shear_exploded.mp4", 12, 2.0)
     _write(str(frames / "both_2025/%03d.png"), out / "design_2025_stops.mp4", 12, 2.0)

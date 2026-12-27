@@ -119,7 +119,8 @@ def test_dimensions_in_the_dxf_measure_the_model(tmp_path, name):
 def test_nothing_leaves_the_frame(name):
     s = sheets.SHEETS[name](CORRECTED)
     w, h = s.size
-    for x, y in re.findall(r"[ML]?(-?\d+\.\d{3}) (-?\d+\.\d{3})", s.svg()):
+    svg = s.svg()
+    for x, y in re.findall(r"[ML](-?\d+\.\d{3}) (-?\d+\.\d{3})", svg) + re.findall(r'<text x="(-?[\d.]+)" y="(-?[\d.]+)"', svg):
         assert 9 <= float(x) <= w - 9 and 9 <= float(y) <= h - 9, (name, x, y)
 
 

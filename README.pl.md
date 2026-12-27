@@ -81,7 +81,7 @@ Z tych liczb powstały nowe modele w Pythonie i CadQuery. Testy porównują je z
 
 - wszystkie 235 narożników siedmiu części leży na nowych modelach, największa odległość jest mniejsza niż 0,001 mm;
 - modele nie mają żadnej płaszczyzny ani otworu, których nie ma w oryginale;
-- pięć objętości zgadza się z tymi, które Inventor zapisał w plikach, na przykład 648,663 cm³ dla podstawy;
+- pięć objętości zgadza się z tymi, które Inventor zapisał w plikach, z dokładnością do 0,001 %, na przykład 648,663 cm³ dla podstawy;
 - wszystkie elementy stoją tam, gdzie umieszcza je plik złożenia.
 
 Szósta objętość się nie zgadza. W pliku dolnego noża została wartość sprzed zeszlifowania krawędzi, o 2,6 g za duża.

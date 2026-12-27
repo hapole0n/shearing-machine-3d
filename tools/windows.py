@@ -191,7 +191,7 @@ def both(frames: Path):
     from films import BOTH, both_angles
 
     r = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
-    old, new = r["design_2025"], r["design_2026"]
+    old = r["design_2025"]
     out, ms = [], []
     pw, ph = 402, 300
     for i in range(BOTH):
@@ -202,15 +202,15 @@ def both(frames: Path):
             if i == BOTH - 1:
                 if k == 0:
                     im = _note(im, (24, 20), (392, 262), ["The lever lands on the blade", f"at {old['lever_touches_blade_deg']:.1f}\u00b0"])
-                    im = _note(im, (40, 470), (304, 352), [f"End of the lower blade: {old['edge_at_the_end_of_the_lower_blade_mm']:.1f} mm apart"])
+                    im = _note(im, (20, 494), (398, 364), [f"Still {old['edge_at_the_end_of_the_lower_blade_mm']:.1f} mm open"])
                 else:
-                    im = _note(im, (24, 20), (330, 372), ["The edges have passed", "each other over the whole width"])
+                    im = _note(im, (20, 494), (396, 382), ["The edges have passed", "each other"])
             c = s.window(6 + k * 416, 4, 412, 346, f"design of December {year}", "shear", active=k == 1,
-                         status=[f"lever {a:.1f}\u00b0", "stopped, nothing is cut" if k == 0 and a <= old["lever_touches_blade_deg"] + .05 else "stopped, sheet parted" if k == 1 and i >= BOTH - 2 else "handle goes down"])
+                         status=[f"lever {a:.1f}\u00b0", "stopped, nothing is cut" if k == 0 and a <= old["lever_touches_blade_deg"] + .05 else "stopped, the blades have passed" if k == 1 and i >= BOTH - 4 else "handle goes down"])
             s.foto(Box(c.x + 1, c.y + 1, pw, ph), im)
         out.append(s.gotowa())
         ms.append(3200 if i == BOTH - 1 else 1000 // FPS)
-    print("both", ostre.zapisz(out, ASSETS / "both.webp", ms, quality=82) // 1000, "kB", new["gap_between_blades_mm"])
+    print("both", ostre.zapisz(out, ASSETS / "both.webp", ms, quality=82) // 1000, "kB")
     Image.fromarray(out[-1]).save(frames / "both_check.png")
 
 

@@ -81,7 +81,7 @@ The new models are written with these numbers in Python with CadQuery. The tests
 
 - all 235 corners of the seven parts lie on the new models, the largest distance is below 0.001 mm;
 - the models have no plane and no hole that the original does not have;
-- five volumes agree with the ones Inventor wrote into the files, for example 648.663 cm³ for the base;
+- five volumes agree with the ones Inventor wrote into the files within 0.001 %, for example 648.663 cm³ for the base;
 - all pieces stand where the assembly file puts them.
 
 A sixth volume does not agree. The one in the file of the lower blade is from before its edge was relieved, 2.6 g too much.
