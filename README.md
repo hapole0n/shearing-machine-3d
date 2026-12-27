@@ -22,7 +22,7 @@ In December 2026 I looked at the design again and found that it could not cut an
 
 | | Design of December 2025 | December 2026 |
 |---|---|---|
-| Where the handle stops | The lever hits the upper blade at -4.7° | Stop at -10°, 3 mm of air left between lever and blade |
+| Where the handle stops | The lever hits the upper blade at -4.7° | Stop at -10°, 3 mm left between lever and blade |
 | Lowest point of the upper edge | 0.17 mm above the lower blade | 4.8 mm below its edge |
 | At the end of the lower blade | 4.1 mm still open | 3.3 mm past each other |
 | Sideways | The blades overlap by 2.9 mm | A gap of 0.1 mm |
@@ -36,7 +36,7 @@ The angles count from the position in the assembly file of 2025.
 
 ![The upper blade goes through the sheet, the force, the angle and the parted share are shown beside it](docs/assets/cut.webp)
 
-The upper edge is an arc with a radius of 300 mm, so it touches the sheet at one point and walks along it. Only a short piece is cut at any moment. At most 3.4 kN act on this sheet, while the hand presses with 177 N.
+The upper edge is an arc with a radius of 300 mm, so it touches the sheet at one point, and this point moves along the sheet. Only a short piece is cut at any moment. At most 3.4 kN act on this sheet, while the hand presses with 177 N.
 
 ![Force on the handle over the angle for three materials, and the largest force over the thickness](docs/assets/force.png)
 

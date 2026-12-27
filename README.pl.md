@@ -36,7 +36,7 @@ Kąty są liczone od położenia zapisanego w złożeniu z 2025 roku.
 
 ![Górny nóż przechodzi przez blachę, obok widać siłę, kąt i przeciętą część](docs/assets/cut.webp)
 
-Górne ostrze jest łukiem o promieniu 300 mm, więc dotyka blachy w jednym punkcie i przesuwa się wzdłuż niej. W każdej chwili tnie tylko krótki odcinek. Na tę blachę działa najwyżej 3,4 kN, a ręka naciska z siłą 177 N.
+Górne ostrze jest łukiem o promieniu 300 mm, więc dotyka blachy w jednym punkcie, a ten punkt przesuwa się wzdłuż blachy. W każdej chwili tnie tylko krótki odcinek. Na tę blachę działa najwyżej 3,4 kN, a ręka naciska z siłą 177 N.
 
 ![Siła na rękojeści w zależności od kąta dla trzech materiałów oraz największa siła w zależności od grubości](docs/assets/force.png)
 
