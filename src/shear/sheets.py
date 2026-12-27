@@ -148,14 +148,18 @@ def assembly(d: Design = CORRECTED) -> Sheet:
     grip = m.handle_point(200, lever)
     hub = lk.turn(np.array((12.0, 140.0)), lk.LEVER_PIVOT, lever)
     spots = {"Base": ((-215, 90), (-262, 190)), "Upper blade": ((-50, 58), (72, 48)), "Lower blade": ((-20, 40), (72, 14)), "Link": (link, (72, 82)), "Lever with channel": (hub, (-6, 208)),
-             "Handle": (grip, (grip[0] - 30, grip[1] + 62)), "Hold-down": ((-101, 72), (-190, 204)), "Bolt": (bolt, (32, 220)), "Washer": ((-128, 77.4), (-226, 200)), "Nut": ((-65, 123), (-44, 200))}
+             "Handle": (grip, (grip[0] - 30, grip[1] + 62)), "Hold-down": ((-101, 72), (-190, 204)), "Bolt": (bolt, (32, 220)), "Washer": ((-128, 77.4), (-226, 200))}
     s.table = [("No", "Part", "Pieces", "Material", "Mass, kg")]
     for i, r in enumerate(rows, 1):
         s.table.append((str(i), r["part"], str(r["count"]), r["material"], f"{r['mass_kg']:.3f}"))
         for k, (a, b) in spots.items():
             if r["part"].startswith(k) and not r["part"].endswith(f"x {d.long_bolt}"):
                 s.balloons.append((ox + .5 * float(a[0]), oy + .5 * float(a[1]), ox + .5 * float(b[0]), oy + .5 * float(b[1]), str(i)))
-    s.view(whole, Z, X, (ox + .5 * right - 22, oy), .5, "", hidden=False)
+    side = ox + .5 * right - 22
+    s.view(whole, Z, X, (side, oy), .5, "", hidden=False)
+    # the nuts are at the back, only the second view shows them
+    number = next(str(i) for i, r in enumerate(rows, 1) if r["part"].startswith("Nut"))
+    s.balloons.append((side + .5 * 96, oy + .5 * float(lk.BLADE_PIVOT[1]), side + 22, oy + 18, number))
     s.notes.append(f"Length with the handle down: {right + 250:.0f} mm")
     return s
 
