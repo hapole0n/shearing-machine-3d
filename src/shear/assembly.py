@@ -100,8 +100,9 @@ def machine(d: Design = CORRECTED, lever: float = 0.0, sheet: float = 0.0) -> li
     ]
     b, n, w = {q: parts.bolt(q).val() for q in {35, d.link_bolt, d.long_bolt}}, parts.nut().val(), parts.washer().val()
     for label, (x, z), head, length, xw, xn, m in bolts:
-        at = lambda px, z=z, x=x: _loc((0, 0, 1), (0, 1, 0), (px, z, -x))  # noqa: E731, the axis of the bolt points to the back
-        out.append(Item(f"bolt {label}", "bolt", f"Bolt ISO 4762 M10 x {length}", b[length].located(at(head)), m))
+        at = lambda px, x=x, z=z: _loc((0, 0, 1), (0, 1, 0), (px, z, -x))  # noqa: E731, the axis of the bolt points to the back
+        axis = at(head, *d.hold_bolt) if label == "hold-down" else at(head)
+        out.append(Item(f"bolt {label}", "bolt", f"Bolt ISO 4762 M10 x {length}", b[length].located(axis), m))
         out.append(Item(f"washer {label}", "washer", "Washer ISO 7090, 10", w.located(at(xw)), m))
         out.append(Item(f"nut {label}", "nut", "Nut ISO 4034 M10", n.located(at(xn)), m))
     return out

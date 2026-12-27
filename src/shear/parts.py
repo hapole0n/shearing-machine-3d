@@ -25,11 +25,12 @@ class Design:
     blade_turned: bool                         # the upper blade mounted with its sharp side towards the lower blade
     long_bolt: int                             # length of the bolt that carries the hold-down
     link_bolt: int                             # length of the bolt between the lever and the link
-    slot_offset: float                         # mm between the slot of the hold-down and its bolt, along the machine
+    slot_offset: float                         # mm between the slot of the hold-down and the hole in the base, along the machine
+    hold_bolt: tuple[float, float]             # X and Z of the bolt of the hold-down, the hole in the base is at -100, 123.0751
 
 
-ORIGINAL = Design("2025", 45.0, 0.0, 130.0, False, 50, 25, 0.295)
-CORRECTED = Design("2026", 50.0, 2.97585, 136.0, True, 55, 35, 0.0)
+ORIGINAL = Design("2025", 45.0, 0.0, 130.0, False, 50, 25, 0.295, (-100.295, 125.0751))
+CORRECTED = Design("2026", 50.0, 2.97585, 136.0, True, 55, 35, 0.0, (-100.0, 123.0751))
 
 
 def base(d: Design = ORIGINAL) -> cq.Workplane:

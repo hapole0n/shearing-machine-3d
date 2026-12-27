@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[inventor,pictures,dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Build all models and drawings
+        run: |
+          shear models --out build/models
+          shear sheets --out build/drawings
+          shear force --material steel --t 0.8
+      - name: Ray tracer, small picture
+        run: python tools/render.py still build/machine.png 320
+      - uses: actions/upload-artifact@v7
+        if: matrix.python == '3.13'
+        with:
+          name: models-and-drawings
+          path: build/

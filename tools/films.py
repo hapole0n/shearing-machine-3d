@@ -2,6 +2,7 @@
 
 python tools/films.py hero DIR [WIDTH]        the machine turns, the handle goes down, the sheet falls apart
 python tools/films.py explode DIR [WIDTH]     all pieces move apart
+python tools/films.py both_2025 DIR           the design of 2025, the handle goes down, the same with both_2026
 python tools/films.py stills DIR              the pictures for the README
 
 Finished frames are kept, so an interrupted run goes on where it stopped.
@@ -17,6 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import render  # noqa: E402
+
 from shear import linkage as lk  # noqa: E402
 from shear.cutting import MATERIALS, Sheet  # noqa: E402
 from shear.parts import CORRECTED, ORIGINAL  # noqa: E402
@@ -26,6 +28,8 @@ TURN, DOWN, FALL, REST = 42, 40, 9, 10
 COUNT = TURN + DOWN + FALL + REST
 FPS = 12
 EXPLODE = 24
+BOTH = 30
+STOP_2025 = -4.66                              # degrees, where the lever lands on the blade (shear check)
 
 
 def ease(x: float) -> float:
@@ -50,8 +54,18 @@ def exploded(i: int) -> dict:
     return {"spread": s, "view": ((20 + 28 * (1 - s), -120 - 30 * s, 116 - 24 * s), 1900.0, 30 + 12 * s, 20 + 7 * s), "zoom": .158 + .012 * (1 - s), "lamp": -560.0}
 
 
+def both_angles(i: int) -> tuple[float, float]:
+    """Lever of 2025 and of 2026: the same speed, each of them until something stops it."""
+    a = 20 - 30 * min(i / (BOTH - 4), 1.0)
+    return max(a, STOP_2025), a
+
+
 def frame(name: str, i: int, w: int, h: int, spp: int = 4):
     m = lk.Linkage()
+    if name.startswith("both"):
+        k = name.endswith("2026")
+        g = render.scene(math.radians(both_angles(i)[k]), d=CORRECTED if k else ORIGINAL)
+        return render.picture(g, ((-14, -120, 70), 1500, 163, 11), w, h, .098, spp, 1, lamp=340.0)
     if name == "hero":
         q = hero(i)
         a = math.radians(q["lever"])
@@ -86,6 +100,14 @@ def main():
     if name == "stills":
         return stills(out)
     w = int(sys.argv[3]) if len(sys.argv) > 3 else 960
+    if name.startswith("both"):
+        for i in range(BOTH):
+            f, before = out / f"{i:03}.png", out / f"{i - 1:03}.png"
+            if not f.exists() and i and both_angles(i)[name.endswith("2026")] == both_angles(i - 1)[name.endswith("2026")]:
+                f.write_bytes(before.read_bytes())         # nothing moves any more
+            elif not f.exists():
+                frame(name, i, 804, 600).save(f)
+        return print(name, flush=True)
     for i in range(COUNT - REST + 1 if name == "hero" else EXPLODE):       # the last picture stands still
         f = out / f"{i:03}.png"
         if not f.exists():
