@@ -52,7 +52,9 @@
   "edge_at_the_end_of_the_lower_blade_mm": 4.1,
   "clashes_at_rest_mm3": {
    "base, lower_blade": 1000.7,
-   "hold_down, bolt hold-down": 13.4
+   "base, bolt hold-down": 318.7,
+   "bolt hold-down, nut hold-down": 175.6,
+   "bolt hold-down, washer hold-down": 32.6
   }
  },
  "design_2026": {
