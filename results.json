@@ -72,7 +72,7 @@
   "from_deg": 45.0,
   "to_deg": -10.0,
   "clashes": 0,
-  "lever_to_blade_at_the_stop_mm": 2.98,
+  "lever_to_blade_at_the_end_of_the_range_mm": 2.98,
   "cut_from_X_mm": -79.5,
   "cut_to_X_mm": -15.3,
   "strip_mm": 60.2
@@ -166,25 +166,25 @@
    "Rm_MPa": 145.0,
    "by_thickness": {
     "0.5": {
-     "force_on_sheet_N": 926,
-     "force_on_handle_N": 44,
-     "at_deg": 7.3,
-     "link_N": 512,
-     "work_J": 0.89,
-     "work_at_the_hand_J": 0.89,
+     "force_on_sheet_N": 937,
+     "force_on_handle_N": 45,
+     "at_deg": 7.2,
+     "link_N": 519,
+     "work_J": 0.88,
+     "work_at_the_hand_J": 0.88,
      "parted": 1.0
     },
     "1": {
-     "force_on_sheet_N": 2084,
+     "force_on_sheet_N": 2088,
      "force_on_handle_N": 105,
      "at_deg": 8.2,
-     "link_N": 1180,
-     "work_J": 3.53,
-     "work_at_the_hand_J": 3.53,
+     "link_N": 1183,
+     "work_J": 3.54,
+     "work_at_the_hand_J": 3.54,
      "parted": 1.0
     },
     "1.5": {
-     "force_on_sheet_N": 3366,
+     "force_on_sheet_N": 3368,
      "force_on_handle_N": 177,
      "at_deg": 8.8,
      "link_N": 1985,
@@ -193,42 +193,43 @@
      "parted": 1.0
     },
     "2": {
-     "force_on_sheet_N": 4791,
+     "force_on_sheet_N": 4793,
      "force_on_handle_N": 263,
      "at_deg": 9.2,
      "link_N": 2914,
-     "work_J": 14.23,
-     "work_at_the_hand_J": 14.23,
+     "work_J": 14.21,
+     "work_at_the_hand_J": 14.21,
      "parted": 1.0
     }
    },
    "thickest_mm": 1.9,
-   "thickest_20_mm_wide": 2.7
+   "thickest_20_mm_outer_end": 2.7,
+   "thickest_20_mm_inner_end": 2.4
   },
   "steel": {
    "name": "Steel DC01",
    "Rm_MPa": 410.0,
    "by_thickness": {
     "0.5": {
-     "force_on_sheet_N": 2619,
-     "force_on_handle_N": 126,
-     "at_deg": 7.3,
-     "link_N": 1448,
-     "work_J": 2.51,
-     "work_at_the_hand_J": 2.51,
+     "force_on_sheet_N": 2651,
+     "force_on_handle_N": 127,
+     "at_deg": 7.2,
+     "link_N": 1468,
+     "work_J": 2.5,
+     "work_at_the_hand_J": 2.5,
      "parted": 1.0
     },
     "1": {
-     "force_on_sheet_N": 5893,
+     "force_on_sheet_N": 5904,
      "force_on_handle_N": 296,
      "at_deg": 8.2,
-     "link_N": 3337,
-     "work_J": 9.99,
-     "work_at_the_hand_J": 9.99,
+     "link_N": 3346,
+     "work_J": 10.02,
+     "work_at_the_hand_J": 10.02,
      "parted": 1.0
     },
     "1.5": {
-     "force_on_sheet_N": 9517,
+     "force_on_sheet_N": 9524,
      "force_on_handle_N": 502,
      "at_deg": 8.8,
      "link_N": 5612,
@@ -237,68 +238,96 @@
      "parted": 1.0
     },
     "2": {
-     "force_on_sheet_N": 13547,
+     "force_on_sheet_N": 13553,
      "force_on_handle_N": 743,
      "at_deg": 9.2,
      "link_N": 8238,
-     "work_J": 40.23,
-     "work_at_the_hand_J": 40.23,
+     "work_J": 40.17,
+     "work_at_the_hand_J": 40.17,
      "parted": 1.0
     }
    },
    "thickest_mm": 0.8,
-   "thickest_20_mm_wide": 1.5
+   "thickest_20_mm_outer_end": 1.5,
+   "thickest_20_mm_inner_end": 0.9
   },
   "stainless": {
    "name": "Stainless steel 1.4301",
    "Rm_MPa": 750.0,
    "by_thickness": {
     "0.5": {
-     "force_on_sheet_N": 4790,
-     "force_on_handle_N": 230,
-     "at_deg": 7.3,
-     "link_N": 2648,
-     "work_J": 4.6,
-     "work_at_the_hand_J": 4.6,
+     "force_on_sheet_N": 4849,
+     "force_on_handle_N": 233,
+     "at_deg": 7.2,
+     "link_N": 2685,
+     "work_J": 4.57,
+     "work_at_the_hand_J": 4.57,
      "parted": 1.0
     },
     "1": {
-     "force_on_sheet_N": 10779,
+     "force_on_sheet_N": 10801,
      "force_on_handle_N": 541,
      "at_deg": 8.2,
-     "link_N": 6105,
-     "work_J": 18.27,
-     "work_at_the_hand_J": 18.27,
+     "link_N": 6120,
+     "work_J": 18.34,
+     "work_at_the_hand_J": 18.34,
      "parted": 1.0
     },
     "1.5": {
-     "force_on_sheet_N": 17410,
+     "force_on_sheet_N": 17423,
      "force_on_handle_N": 918,
      "at_deg": 8.8,
      "link_N": 10265,
-     "work_J": 41.31,
-     "work_at_the_hand_J": 41.31,
+     "work_J": 41.3,
+     "work_at_the_hand_J": 41.3,
      "parted": 1.0
     },
     "2": {
-     "force_on_sheet_N": 24781,
+     "force_on_sheet_N": 24792,
      "force_on_handle_N": 1360,
      "at_deg": 9.2,
      "link_N": 15070,
-     "work_J": 73.59,
-     "work_at_the_hand_J": 73.59,
+     "work_J": 73.49,
+     "work_at_the_hand_J": 73.49,
      "parted": 1.0
     }
    },
    "thickest_mm": 0.5,
-   "thickest_20_mm_wide": 1.1
+   "thickest_20_mm_outer_end": 1.1,
+   "thickest_20_mm_inner_end": 0.5
+  }
+ },
+ "course_of_the_cut": {
+  "sheet": "aluminium 1.5 mm",
+  "begins_deg": 11.12,
+  "ends_deg": -1.56,
+  "largest_force_deg": 8.75,
+  "cutting_mm_at_the_largest_force": 30.2,
+  "longest_piece_mm": 42.3,
+  "cutting_mm": {
+   "10": 22.0,
+   "8": 34.3,
+   "6": 29.9,
+   "5": 18.3,
+   "4": 15.8,
+   "3": 14.1,
+   "2": 12.9
+  },
+  "hand_N": {
+   "10": 158,
+   "8": 171,
+   "6": 110,
+   "5": 96,
+   "4": 88,
+   "3": 82,
+   "2": 78
   }
  },
  "strength_at_full_hand": {
   "hand_N": 250.0,
-  "at_deg": 7.8,
-  "force_on_sheet_N": 5037,
-  "link_N": 2851,
+  "at_deg": 7.9,
+  "force_on_sheet_N": 5079,
+  "link_N": 2844,
   "parts": {
    "handle": {
     "stress": 30.46,
@@ -306,20 +335,20 @@
     "safety": 7.71
    },
    "link": {
-    "stress": 26.54,
-    "safety": 8.85
+    "stress": 26.48,
+    "safety": 8.87
    },
    "lever": {
     "stress": 25.4,
     "safety": 7.48
    },
    "bolt at the link": {
-    "stress": 49.15,
-    "safety": 7.52
+    "stress": 49.03,
+    "safety": 7.54
    },
    "blade pivot": {
-    "stress": 55.31,
-    "safety": 6.68
+    "stress": 55.96,
+    "safety": 6.6
    }
   }
  }

@@ -60,6 +60,7 @@ class Load:
     hand: float                                # N on the handle, across the line to the lever pivot
     link: float                                # N along the link
     cut: float                                 # part of the width that is parted, 0 to 1
+    length: float = 0.0                        # mm of the edge that are cutting at this moment
 
 
 def load(m: Linkage, lever: float, sheet: Sheet, n: int = 3000) -> Load:
@@ -73,11 +74,11 @@ def load(m: Linkage, lever: float, sheet: Sheet, n: int = 3000) -> Load:
     rod = (p.low - p.top) / m.link
     low = p.low - BLADE_PIVOT
     reach = abs(low[0] * rod[1] - low[1] * rod[0])
-    return Load(lever, force, moment, moment * abs(p.ratio) / arm, moment / reach, float(np.mean(u >= sheet.t)))
+    return Load(lever, force, moment, moment * abs(p.ratio) / arm, moment / reach, float(np.mean(u >= sheet.t)), float(np.mean(q > 0)) * sheet.width)
 
 
-def stroke(m: Linkage, sheet: Sheet, n: int = 221) -> list[Load]:
-    """From the open position down to the stop."""
+def stroke(m: Linkage, sheet: Sheet, n: int = 881) -> list[Load]:
+    """From the open position down to the end of the range, 16 steps for every degree."""
     return [load(m, a, sheet) for a in np.radians(np.linspace(RANGE[1], RANGE[0], n))]
 
 
@@ -89,12 +90,14 @@ def work(loads: list[Load], m: Linkage) -> tuple[float, float]:
     return float(abs(np.trapezoid([q.moment for q in loads], blade)) / 1000), float(abs(hand) / 1000)
 
 
-def thickest(m: Linkage, material: Material, hand: float = HAND, width: float | None = None) -> float:
-    """Thickest sheet, in steps of 0.1 mm, that one arm parts over the whole width."""
+def thickest(m: Linkage, material: Material, hand: float = HAND, width: float | None = None, inner: bool = False) -> float:
+    """Thickest sheet, in steps of 0.1 mm, that one arm parts. A narrow strip lies at the outer or at the inner end of the edge."""
     best = 0.0
     for t in np.arange(0.1, 6.01, 0.1):
-        s = Sheet(material, float(t)) if width is None else Sheet(material, float(t), LOWER_BLADE_X[1] - width)
-        loads = stroke(m, s, 111)
+        s = Sheet(material, float(t))
+        if width is not None:
+            s = Sheet(material, float(t), s.x0, s.x0 + width) if inner else Sheet(material, float(t), s.x1 - width, s.x1)
+        loads = stroke(m, s, 441)
         if max(q.hand for q in loads) > hand or loads[-1].cut < 1:
             break
         best = float(t)

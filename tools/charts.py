@@ -36,9 +36,9 @@ def charts(_frames=None):
     ax[0].legend(loc="upper right", bbox_to_anchor=(1, .86))
     ts = np.arange(.3, 2.51, .1)
     for key, mat in cutting.MATERIALS.items():
-        ax[1].plot(ts, [max(a.hand for a in cutting.stroke(m, cutting.Sheet(mat, float(t)), 111)) for t in ts], color=colours[key], label=mat.name.split(" EN")[0])
+        ax[1].plot(ts, [max(a.hand for a in cutting.stroke(m, cutting.Sheet(mat, float(t)), 441)) for t in ts], color=colours[key], label=mat.name.split(" EN")[0])
         best = cutting.thickest(m, mat)
-        ax[1].plot([best], [max(a.hand for a in cutting.stroke(m, cutting.Sheet(mat, best), 111))], "o", color=colours[key], ms=7)
+        ax[1].plot([best], [max(a.hand for a in cutting.stroke(m, cutting.Sheet(mat, best), 441))], "o", color=colours[key], ms=7)
         ax[1].annotate(f"{best:g} mm", (best, cutting.HAND), xytext=(-6, 8) if key == "stainless" else (7, -27), textcoords="offset points", ha="right" if key == "stainless" else "left", color=colours[key], weight="bold")
     ax[1].axhline(cutting.HAND, color=RED, lw=1.4)
     ax[1].set_xticks(np.arange(.5, 2.6, .5))
@@ -49,7 +49,7 @@ def charts(_frames=None):
 
 
 def section():
-    """Cut across both blades, seen along the machine: where the edges are when the handle is as low as it can go."""
+    """Cut across both blades, seen along the machine: 2025 where the lever lands on the blade, 2026 at -10 degrees."""
     fig, ax = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
     rise = PLATE * math.tan(math.radians(5))
     for a, d, stop in ((ax[0], ORIGINAL, -4.66), (ax[1], CORRECTED, lk.RANGE[0])):
@@ -61,7 +61,7 @@ def section():
         a.fill([100.8906, 116.7656, 116.7656, 100.8906], [58.1, 58.1, 72, 72], fc="#e79a94", ec="#7c1712", lw=1.2)
         wall = 129.7697 + e
         a.fill([wall, 140.8906, 140.8906, wall], [20, 20, 38.0751, 38.0751], fc="#e79a94", ec="#7c1712", lw=1.2)
-        left, right = (up + rise, up) if d.blade_turned else (up, up + rise)
+        left, right = (up + rise, up) if d.blade_mirrored else (up, up + rise)
         a.fill([u0, u0 + PLATE, u0 + PLATE, u0], [left, right, 72, 72], fc="#f2b233", ec="#6d4a00", lw=1.2)
         a.fill([lo, lo + PLATE, lo + PLATE, lo], [20, 20, lk.LOWER_EDGE - rise, lk.LOWER_EDGE], fc="#a9b4bd", ec="#2f3a42", lw=1.2)
         a.text(u0 + PLATE / 2, 61, "upper\nblade", ha="center", va="center")
@@ -72,12 +72,12 @@ def section():
         a.grid(False)
         if d is ORIGINAL:
             a.axvspan(lo, u0 + PLATE, color=RED, alpha=.25, lw=0)
-            a.annotate(f"{-gap(d):.1f} mm of both blades\nin the same place", ((lo + u0 + PLATE) / 2, 47.2), xytext=(134, 55), color=RED, weight="bold", arrowprops={"arrowstyle": "->", "color": RED})
+            a.annotate(f"the blades overlap\nsideways by {-gap(d):.1f} mm", ((lo + u0 + PLATE) / 2, 47.2), xytext=(134, 55), color=RED, weight="bold", arrowprops={"arrowstyle": "->", "color": RED})
             a.annotate("sharp edge on\nthe wrong side", (u0, up), xytext=(99, 47), arrowprops={"arrowstyle": "->"}, va="center")
         else:
             a.annotate(f"gap {gap(d):.1f} mm", (lo - .05, 40.5), xytext=(134, 50), color=TEAL, weight="bold", arrowprops={"arrowstyle": "->", "color": TEAL})
             a.annotate("both sharp edges\nat the gap", (u0 + PLATE, up), xytext=(99, 47), arrowprops={"arrowstyle": "->"}, va="center")
-        a.set_title(f"{'December 2025' if d is ORIGINAL else 'December 2026'}, handle as low as it goes")
+        a.set_title("December 2025, lever on the blade, -4.7\u00b0" if d is ORIGINAL else "December 2026, handle at -10\u00b0")
     print(okno(fig, ASSETS / "section.png", "blades.dxf", "shear", status=["section 45 mm from the end of the base", "relief of the edges: 5 degrees"]))
 
 
