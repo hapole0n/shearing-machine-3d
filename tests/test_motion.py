@@ -110,6 +110,30 @@ def test_the_new_blades_pass_each_other_over_the_whole_sheet():
     assert upper.xmax - upper.xmin == pytest.approx(PLATE, abs=1e-6)
 
 
+def test_sharp_edges_are_at_the_gap():
+    """Lowest corner of the upper blade and highest corners of the lower one. In 2025 the upper edge was on the far side."""
+    for d, near in ((CORRECTED, True), (ORIGINAL, False)):
+        s = {i.name: i.shape for i in machine(d, math.radians(-4))}
+        up, low = s["blade"], s["lower_blade"]
+        edge = min(up.Vertices(), key=lambda v: v.Y).X
+        b = up.BoundingBox()
+        assert edge == pytest.approx(b.xmax if near else b.xmin, abs=1e-3)
+        assert pytest.approx(low.BoundingBox().xmin, abs=1e-3) == max(low.Vertices(), key=lambda v: v.Y).X
+
+
+def test_nothing_stops_the_lever_before_it_hits_the_blade():
+    """The README says so: free at -15 degrees, at -15.2 the lever lands on the blade."""
+    assert clashes(machine(CORRECTED, math.radians(-15.0))) == []
+    assert compare.contact(CORRECTED) == pytest.approx(-15.19, abs=0.02)
+
+
+def test_the_upper_bolt_of_the_link_was_too_short():
+    """Its end against the back of its nut: 2.4 mm inside in 2025, outside now."""
+    for d, out in ((ORIGINAL, -2.44), (CORRECTED, 7.56)):
+        s = {i.name: i.shape.BoundingBox() for i in machine(d)}
+        assert s["nut link, upper"].xmin - s["bolt link, upper"].xmin == pytest.approx(out, abs=0.01)
+
+
 def test_bill_counts_all_pieces():
     items = machine(CORRECTED)
     rows = bill(items)

@@ -206,7 +206,7 @@ def both(frames: Path):
                 else:
                     im = _note(im, (20, 494), (396, 382), ["The edges have passed", "each other"])
             c = s.window(6 + k * 416, 4, 412, 346, f"design of December {year}", "shear", active=k == 1,
-                         status=[f"lever {a:.1f}\u00b0", "stopped, nothing is cut" if k == 0 and a <= old["lever_touches_blade_deg"] + .05 else "stopped, the blades have passed" if k == 1 and i >= BOTH - 4 else "handle goes down"])
+                         status=[f"lever {a:.1f}\u00b0", "stopped, nothing is cut" if k == 0 and a <= old["lever_touches_blade_deg"] + .05 else "at -10\u00b0 the blades have passed" if k == 1 and i >= BOTH - 4 else "handle goes down"])
             s.foto(Box(c.x + 1, c.y + 1, pw, ph), im)
         out.append(s.gotowa())
         ms.append(3200 if i == BOTH - 1 else 1000 // FPS)

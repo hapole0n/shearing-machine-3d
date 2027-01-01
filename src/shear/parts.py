@@ -22,7 +22,7 @@ class Design:
     link_angle: float                          # degrees between the two holes of the link, seen from the centre of its arc
     pocket_extra: float                        # mm, how much deeper the pocket for the lower blade is
     pocket_length: float                       # mm, the lower blade ends at 135.26
-    blade_turned: bool                         # the upper blade mounted with its sharp side towards the lower blade
+    blade_mirrored: bool                       # the upper blade as a mirror image, so that its sharp side looks at the lower blade
     long_bolt: int                             # length of the bolt that carries the hold-down
     link_bolt: int                             # length of the bolt between the lever and the link
     slot_offset: float                         # mm between the slot of the hold-down and the hole in the base, along the machine
@@ -112,7 +112,7 @@ def blade(d: Design = ORIGINAL) -> cq.Workplane:
     s = s.intersect(cone)
     for x, y in ((60.256, 39.2051), (90.256, 39.2051), (200.256, 37.8117)):
         s = s.cut(cq.Workplane("XY").center(x, y).circle(5).extrude(PLATE))
-    if d.blade_turned:
+    if d.blade_mirrored:
         s = s.mirror("XY").translate((0, 0, PLATE))
     return s
 

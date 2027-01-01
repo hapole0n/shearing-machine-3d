@@ -116,7 +116,7 @@ def blade_to_world(x, y):
     return np.stack([c * np.asarray(x) - s * np.asarray(y) - 186.06532, s * np.asarray(x) + c * np.asarray(y) + 25.69295], -1)
 
 
-# Working range in degrees. The lower end is a stop: a little further the lever would touch the blade.
+# Range of the calculation in degrees. No piece stops the lever there: the cut is over at -1.6, the lever would hit the blade at -15.2.
 RANGE = (-10.0, 45.0)
 
 __all__ = ["CORRECTED", "ORIGINAL", "RANGE", "Linkage", "Pose", "turn"]
