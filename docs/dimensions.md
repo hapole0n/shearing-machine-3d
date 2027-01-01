@@ -1,6 +1,6 @@
 # Where the numbers come from
 
-Four kinds of numbers are in this repository. **Read** means taken from the Inventor files of December 2025 with `shear read` or from the matrices of the assembly. **Changed** means different from 2025 on purpose. **Standard** and **assumed** were not in the files.
+Five kinds of numbers are in this repository. **Read** means taken from the Inventor files of December 2025 with `shear read` or from the matrices of the assembly. **Changed** means different from 2025 on purpose. **Standard**, **assumed** and **chosen** were not in the files.
 
 | Size | Value | Source |
 |---|---|---|
