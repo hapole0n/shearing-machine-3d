@@ -1,0 +1,355 @@
+{
+ "parts": {
+  "base": {
+   "corners": 97,
+   "worst_corner_mm": 0.0,
+   "volume_cm3": 648.6631,
+   "inventor_volume_cm3": 648.6627
+  },
+  "lower_blade": {
+   "corners": 14,
+   "worst_corner_mm": 0.0003,
+   "volume_cm3": 41.2979,
+   "inventor_volume_cm3": 41.6288
+  },
+  "blade": {
+   "corners": 22,
+   "worst_corner_mm": 0.0002,
+   "volume_cm3": 44.7284,
+   "inventor_volume_cm3": 44.7285
+  },
+  "link": {
+   "corners": 12,
+   "worst_corner_mm": 0.0001,
+   "volume_cm3": 16.5256
+  },
+  "lever": {
+   "corners": 34,
+   "worst_corner_mm": 0.0,
+   "volume_cm3": 68.6334,
+   "inventor_volume_cm3": 68.6334
+  },
+  "handle": {
+   "corners": 10,
+   "worst_corner_mm": 0.0,
+   "volume_cm3": 99.0644,
+   "inventor_volume_cm3": 99.0644
+  },
+  "hold_down": {
+   "corners": 46,
+   "worst_corner_mm": 0.0,
+   "volume_cm3": 21.314,
+   "inventor_volume_cm3": 21.314
+  }
+ },
+ "design_2025": {
+  "gap_between_blades_mm": -2.876,
+  "link_mm": 49.75,
+  "lever_touches_blade_deg": -4.66,
+  "dead_centre_deg": -19.99,
+  "lowest_position_deg": -4.66,
+  "lowest_edge_over_lower_blade_mm": 0.17,
+  "edge_at_the_end_of_the_lower_blade_mm": 4.1,
+  "clashes_at_rest_mm3": {
+   "base, lower_blade": 1000.7,
+   "base, bolt hold-down": 318.7,
+   "bolt hold-down, nut hold-down": 175.6,
+   "bolt hold-down, washer hold-down": 32.6
+  }
+ },
+ "design_2026": {
+  "gap_between_blades_mm": 0.1,
+  "link_mm": 54.94,
+  "lever_touches_blade_deg": -15.19,
+  "dead_centre_deg": -24.22,
+  "lowest_position_deg": -10.0,
+  "lowest_edge_over_lower_blade_mm": -4.81,
+  "edge_at_the_end_of_the_lower_blade_mm": -3.32,
+  "clashes_at_rest_mm3": {}
+ },
+ "stroke_2026": {
+  "positions": 12,
+  "from_deg": 45.0,
+  "to_deg": -10.0,
+  "clashes": 0,
+  "lever_to_blade_at_the_end_of_the_range_mm": 2.98,
+  "cut_from_X_mm": -79.5,
+  "cut_to_X_mm": -15.3,
+  "strip_mm": 60.2
+ },
+ "machine": {
+  "pieces": 31,
+  "mass_kg": 7.678,
+  "bill": [
+   {
+    "part": "Base",
+    "count": 1,
+    "material": "steel",
+    "mass_each_kg": 4.9596,
+    "mass_kg": 4.9596
+   },
+   {
+    "part": "Lower blade",
+    "count": 1,
+    "material": "steel",
+    "mass_each_kg": 0.3242,
+    "mass_kg": 0.3242
+   },
+   {
+    "part": "Hold-down",
+    "count": 1,
+    "material": "stainless steel",
+    "mass_each_kg": 0.1705,
+    "mass_kg": 0.1705
+   },
+   {
+    "part": "Upper blade",
+    "count": 1,
+    "material": "steel",
+    "mass_each_kg": 0.3511,
+    "mass_kg": 0.3511
+   },
+   {
+    "part": "Lever with channel",
+    "count": 1,
+    "material": "stainless steel",
+    "mass_each_kg": 0.5491,
+    "mass_kg": 0.5491
+   },
+   {
+    "part": "Handle",
+    "count": 1,
+    "material": "carbon steel",
+    "mass_each_kg": 0.7777,
+    "mass_kg": 0.7777
+   },
+   {
+    "part": "Link",
+    "count": 1,
+    "material": "steel",
+    "mass_each_kg": 0.1403,
+    "mass_kg": 0.1403
+   },
+   {
+    "part": "Bolt ISO 4762 M10 x 35",
+    "count": 7,
+    "material": "steel",
+    "mass_each_kg": 0.035,
+    "mass_kg": 0.245
+   },
+   {
+    "part": "Washer ISO 7090, 10",
+    "count": 8,
+    "material": "steel",
+    "mass_each_kg": 0.0035,
+    "mass_kg": 0.0282
+   },
+   {
+    "part": "Nut ISO 4034 M10",
+    "count": 8,
+    "material": "steel",
+    "mass_each_kg": 0.0106,
+    "mass_kg": 0.0851
+   },
+   {
+    "part": "Bolt ISO 4762 M10 x 55",
+    "count": 1,
+    "material": "steel",
+    "mass_each_kg": 0.0473,
+    "mass_kg": 0.0473
+   }
+  ]
+ },
+ "force": {
+  "aluminium": {
+   "name": "Aluminium EN AW-1050A, half hard",
+   "Rm_MPa": 145.0,
+   "by_thickness": {
+    "0.5": {
+     "force_on_sheet_N": 937,
+     "force_on_handle_N": 45,
+     "at_deg": 7.2,
+     "link_N": 519,
+     "work_J": 0.88,
+     "work_at_the_hand_J": 0.88,
+     "parted": 1.0
+    },
+    "1": {
+     "force_on_sheet_N": 2088,
+     "force_on_handle_N": 105,
+     "at_deg": 8.2,
+     "link_N": 1183,
+     "work_J": 3.54,
+     "work_at_the_hand_J": 3.54,
+     "parted": 1.0
+    },
+    "1.5": {
+     "force_on_sheet_N": 3368,
+     "force_on_handle_N": 177,
+     "at_deg": 8.8,
+     "link_N": 1985,
+     "work_J": 7.99,
+     "work_at_the_hand_J": 7.99,
+     "parted": 1.0
+    },
+    "2": {
+     "force_on_sheet_N": 4793,
+     "force_on_handle_N": 263,
+     "at_deg": 9.2,
+     "link_N": 2914,
+     "work_J": 14.21,
+     "work_at_the_hand_J": 14.21,
+     "parted": 1.0
+    }
+   },
+   "thickest_mm": 1.9,
+   "thickest_20_mm_outer_end": 2.7,
+   "thickest_20_mm_inner_end": 2.4
+  },
+  "steel": {
+   "name": "Steel DC01",
+   "Rm_MPa": 410.0,
+   "by_thickness": {
+    "0.5": {
+     "force_on_sheet_N": 2651,
+     "force_on_handle_N": 127,
+     "at_deg": 7.2,
+     "link_N": 1468,
+     "work_J": 2.5,
+     "work_at_the_hand_J": 2.5,
+     "parted": 1.0
+    },
+    "1": {
+     "force_on_sheet_N": 5904,
+     "force_on_handle_N": 296,
+     "at_deg": 8.2,
+     "link_N": 3346,
+     "work_J": 10.02,
+     "work_at_the_hand_J": 10.02,
+     "parted": 1.0
+    },
+    "1.5": {
+     "force_on_sheet_N": 9524,
+     "force_on_handle_N": 502,
+     "at_deg": 8.8,
+     "link_N": 5612,
+     "work_J": 22.58,
+     "work_at_the_hand_J": 22.58,
+     "parted": 1.0
+    },
+    "2": {
+     "force_on_sheet_N": 13553,
+     "force_on_handle_N": 743,
+     "at_deg": 9.2,
+     "link_N": 8238,
+     "work_J": 40.17,
+     "work_at_the_hand_J": 40.17,
+     "parted": 1.0
+    }
+   },
+   "thickest_mm": 0.8,
+   "thickest_20_mm_outer_end": 1.5,
+   "thickest_20_mm_inner_end": 0.9
+  },
+  "stainless": {
+   "name": "Stainless steel 1.4301",
+   "Rm_MPa": 750.0,
+   "by_thickness": {
+    "0.5": {
+     "force_on_sheet_N": 4849,
+     "force_on_handle_N": 233,
+     "at_deg": 7.2,
+     "link_N": 2685,
+     "work_J": 4.57,
+     "work_at_the_hand_J": 4.57,
+     "parted": 1.0
+    },
+    "1": {
+     "force_on_sheet_N": 10801,
+     "force_on_handle_N": 541,
+     "at_deg": 8.2,
+     "link_N": 6120,
+     "work_J": 18.34,
+     "work_at_the_hand_J": 18.34,
+     "parted": 1.0
+    },
+    "1.5": {
+     "force_on_sheet_N": 17423,
+     "force_on_handle_N": 918,
+     "at_deg": 8.8,
+     "link_N": 10265,
+     "work_J": 41.3,
+     "work_at_the_hand_J": 41.3,
+     "parted": 1.0
+    },
+    "2": {
+     "force_on_sheet_N": 24792,
+     "force_on_handle_N": 1360,
+     "at_deg": 9.2,
+     "link_N": 15070,
+     "work_J": 73.49,
+     "work_at_the_hand_J": 73.49,
+     "parted": 1.0
+    }
+   },
+   "thickest_mm": 0.5,
+   "thickest_20_mm_outer_end": 1.1,
+   "thickest_20_mm_inner_end": 0.5
+  }
+ },
+ "course_of_the_cut": {
+  "sheet": "aluminium 1.5 mm",
+  "begins_deg": 11.12,
+  "ends_deg": -1.56,
+  "largest_force_deg": 8.75,
+  "cutting_mm_at_the_largest_force": 30.2,
+  "longest_piece_mm": 42.3,
+  "cutting_mm": {
+   "10": 22.0,
+   "8": 34.3,
+   "6": 29.9,
+   "5": 18.3,
+   "4": 15.8,
+   "3": 14.1,
+   "2": 12.9
+  },
+  "hand_N": {
+   "10": 158,
+   "8": 171,
+   "6": 110,
+   "5": 96,
+   "4": 88,
+   "3": 82,
+   "2": 78
+  }
+ },
+ "strength_at_full_hand": {
+  "hand_N": 250.0,
+  "at_deg": 7.9,
+  "force_on_sheet_N": 5079,
+  "link_N": 2844,
+  "parts": {
+   "handle": {
+    "stress": 30.46,
+    "deflection": 0.15,
+    "safety": 7.71
+   },
+   "link": {
+    "stress": 26.48,
+    "safety": 8.87
+   },
+   "lever": {
+    "stress": 25.4,
+    "safety": 7.48
+   },
+   "bolt at the link": {
+    "stress": 49.03,
+    "safety": 7.54
+   },
+   "blade pivot": {
+    "stress": 55.96,
+    "safety": 6.6
+   }
+  }
+ }
+}
