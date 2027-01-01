@@ -134,10 +134,10 @@ class View:
 class Sheet:
     """A3 or A4 in landscape with frame, title block and views."""
 
-    def __init__(self, number: str, title: str, material: str, mass: float | None, scale: str, size=(420.0, 297.0), rev="2026", notes=()):
+    def __init__(self, number: str, title: str, material: str, mass: float | None, scale: str, size=(420.0, 297.0), rev="2026", notes=(), notes_at=(14.0, 14.0)):
         self.number, self.title, self.material, self.mass, self.scale, self.size, self.rev = number, title, material, mass, scale, size, rev
         self.views: list[View] = []
-        self.notes = list(notes)
+        self.notes, self.notes_at = list(notes), notes_at
         self.balloons: list[tuple[float, float, float, float, str]] = []
         self.table: list[tuple[str, ...]] = []
 
@@ -296,8 +296,8 @@ class Sheet:
         cells = [
             (x, 42.4, "shearing-machine-3d", self.title, 5.0), (x + 145, 42.4, "Sheet", self.number, 5.0), (x, 30.6, "Material", self.material, 3.2),
             (x + 60, 30.6, "Mass", f"{self.mass:.3f} kg" if self.mass else "see list", 3.2), (x + 110, 30.6, "Scale", self.scale, 3.2),
-            (x + 145, 30.6, "Design", self.rev, 3.2), (x, 18.6, "Lublin University of Technology", "CAD in 3D, 2025", 3.2), (x + 60, 18.6, "Unit", "mm", 3.2),
-            (x + 110, 18.6, "Date", "26.12.2026", 3.2),
+            (x + 145, 30.6, "Design", self.rev, 3.2), (x, 18.6, "Drawn after", "design of 2025, corrected", 3.2), (x + 60, 18.6, "Unit", "mm", 3.2),
+            (x + 110, 18.6, "Date", "01.01.2027", 3.2),
         ]
         for a, b, small, big, size in cells:
             text(a + 2, b, small, 1.9, "start", halo=False, c=HIDDEN)
@@ -311,7 +311,7 @@ class Sheet:
         line([(a + 6.5, b), (a + 15.5, b)], .13, CENTRE, "3 .7 .7 .7")
         line([(a + 11, b - 4.5), (a + 11, b + 4.5)], .13, CENTRE, "3 .7 .7 .7")
         for i, t in enumerate(reversed(self.notes)):
-            text(14, 14 + i * 5.4, t, 3.2, "start", halo=False)
+            text(self.notes_at[0], self.notes_at[1] + i * 5.4, t, 3.2, "start", halo=False)
         if self.table:
             wide = [12, 58, 20, 52, 24]
             top = 46 + 7 * len(self.table)

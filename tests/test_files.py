@@ -124,6 +124,25 @@ def test_nothing_leaves_the_frame(name):
         assert 9 <= float(x) <= w - 9 and 9 <= float(y) <= h - 9, (name, x, y)
 
 
+@pytest.mark.parametrize("name", [n for n in sheets.SHEETS if n not in ("base", "assembly")])
+def test_the_second_view_is_the_one_from_the_left(name):
+    """First angle projection: it stands on the right and shows the part from the left, where the axis x is negative."""
+    front, side = sheets.SHEETS[name](CORRECTED).views
+    assert side.title == "From the left" and side.at[0] > front.at[0]
+    left = project(parts.PARTS[name](CORRECTED).val(), (-1, 0, 0), (0, 0, 1))
+    assert [c.points for c in side.seen] == [c.points for c in left[0]]
+
+
+def test_the_sheets_hold_what_a_workshop_needs():
+    def numbers(name):
+        s = sheets.SHEETS[name](CORRECTED)
+        return {num(abs(q["b"][0] - q["a"][0]) if q["kind"] == "h" else abs(q["b"][1] - q["a"][1])) for v in s.views for q in v.dims if q["kind"] in "hv"}
+
+    assert {"27", "97.94", "30", "50.26", "87.88", "52.12", "20", "15.875"} <= numbers("base")      # fourth hole, raised end, bend, feet
+    assert {"27.5", "19"} <= numbers("hold_down")                                                   # right rib
+    assert "40" in numbers("blade")
+
+
 def test_command_line(capsys):
     main(["force", "--material", "steel", "--t", "0.8"])
     assert "is enough" in capsys.readouterr().out
@@ -131,4 +150,5 @@ def test_command_line(capsys):
     out = capsys.readouterr().out
     assert "not enough" in out and "not measured" in out
     main(["read", str(compare.BREP / "link.sab")])
-    assert "12 corners" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "12 corners" in out and len(out.split("\ncorners\n")[1].splitlines()) == 12

@@ -1,7 +1,7 @@
 """Reads the exact geometry out of an Autodesk Inventor part, without Inventor.
 
 An .ipt file is an OLE container. One of its streams holds the boundary representation of the part in the binary form of
-the ACIS modeller ("ASM BinaryFile4"), packed with zstd in files of Inventor 2026. This module unpacks the stream, splits
+Autodesk ShapeManager ("ASM BinaryFile4"), which goes back to ACIS, packed with zstd in files of Inventor 2026. This module unpacks the stream, splits
 it into tagged values and records, follows the references from the body and returns corners, planes and cylinders in
 millimetres. Only what such a machine needs is read: no splines, no feature tree.
 

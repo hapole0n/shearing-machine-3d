@@ -504,20 +504,20 @@
 <text x="342.000" y="272.000" font-size="4.42" fill="#101418">1:2</text>
 <text x="377.000" y="266.400" font-size="2.62" fill="#6a727a">Design</text>
 <text x="377.000" y="272.000" font-size="4.42" fill="#101418">2026</text>
-<text x="232.000" y="278.400" font-size="2.62" fill="#6a727a">Lublin University of Technology</text>
-<text x="232.000" y="284.000" font-size="4.42" fill="#101418">CAD in 3D, 2025</text>
+<text x="232.000" y="278.400" font-size="2.62" fill="#6a727a">Drawn after</text>
+<text x="232.000" y="284.000" font-size="4.42" fill="#101418">design of 2025, corrected</text>
 <text x="292.000" y="278.400" font-size="2.62" fill="#6a727a">Unit</text>
 <text x="292.000" y="284.000" font-size="4.42" fill="#101418">mm</text>
 <text x="342.000" y="278.400" font-size="2.62" fill="#6a727a">Date</text>
-<text x="342.000" y="284.000" font-size="4.42" fill="#101418">26.12.2026</text>
+<text x="342.000" y="284.000" font-size="4.42" fill="#101418">01.01.2027</text>
 <path d="M381.000 282.800 L389.000 284.200 L389.000 277.800 L381.000 279.200 L381.000 282.800" fill="none" stroke="#101418" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="397.0" cy="281.0" r="1.8" fill="none" stroke="#101418" stroke-width=".3"/>
 <circle cx="397.0" cy="281.0" r="3.2" fill="none" stroke="#101418" stroke-width=".3"/>
 <path d="M379.000 281.000 L391.000 281.000" fill="none" stroke="#a03020" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 .7 .7 .7"/>
 <path d="M392.500 281.000 L401.500 281.000" fill="none" stroke="#a03020" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 .7 .7 .7"/>
 <path d="M397.000 285.500 L397.000 276.500" fill="none" stroke="#a03020" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 .7 .7 .7"/>
-<text x="14.000" y="283.000" font-size="4.42" fill="#101418">Length with the handle down: 577 mm</text>
-<text x="14.000" y="277.600" font-size="4.42" fill="#101418">Drawn with the handle at its stop, blades closed</text>
+<text x="14.000" y="283.000" font-size="4.42" fill="#101418">Length in this position: 577 mm</text>
+<text x="14.000" y="277.600" font-size="4.42" fill="#101418">Drawn with the handle at -10°, blades closed</text>
 <path d="M230.000 167.000 L410.000 167.000" fill="none" stroke="#101418" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="232.000" y="172.000" font-size="4.14" fill="#101418" font-weight="bold">No</text>
 <text x="244.000" y="172.000" font-size="4.14" fill="#101418" font-weight="bold">Part</text>

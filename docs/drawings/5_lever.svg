@@ -180,7 +180,7 @@
 <path d="M233.000 124.725 L233.500 127.725 L232.500 127.725Z" fill="#30363c"/>
 <path d="M233.000 117.725 L232.500 114.725 L233.500 114.725Z" fill="#30363c"/>
 <text x="232.000" y="121.225" font-size="4.83" fill="#101418" text-anchor="middle" stroke="#fff" stroke-width="1.05" paint-order="stroke" stroke-linejoin="round" transform="rotate(-90.00 232.000 121.225)">7</text>
-<text x="250.000" y="44.906" font-size="4.83" fill="#101418" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="1.05" paint-order="stroke" stroke-linejoin="round">From the right</text>
+<text x="250.000" y="44.906" font-size="4.83" fill="#101418" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="1.05" paint-order="stroke" stroke-linejoin="round">From the left</text>
 <path d="M10.000 200.000 L287.000 200.000 L287.000 10.000 L10.000 10.000 L10.000 200.000" fill="none" stroke="#101418" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M107.000 200.000 L107.000 164.000 L287.000 164.000" fill="none" stroke="#101418" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M107.000 176.000 L287.000 176.000" fill="none" stroke="#101418" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -200,12 +200,12 @@
 <text x="219.000" y="185.000" font-size="4.42" fill="#101418">1:1</text>
 <text x="254.000" y="179.400" font-size="2.62" fill="#6a727a">Design</text>
 <text x="254.000" y="185.000" font-size="4.42" fill="#101418">2026</text>
-<text x="109.000" y="191.400" font-size="2.62" fill="#6a727a">Lublin University of Technology</text>
-<text x="109.000" y="197.000" font-size="4.42" fill="#101418">CAD in 3D, 2025</text>
+<text x="109.000" y="191.400" font-size="2.62" fill="#6a727a">Drawn after</text>
+<text x="109.000" y="197.000" font-size="4.42" fill="#101418">design of 2025, corrected</text>
 <text x="169.000" y="191.400" font-size="2.62" fill="#6a727a">Unit</text>
 <text x="169.000" y="197.000" font-size="4.42" fill="#101418">mm</text>
 <text x="219.000" y="191.400" font-size="2.62" fill="#6a727a">Date</text>
-<text x="219.000" y="197.000" font-size="4.42" fill="#101418">26.12.2026</text>
+<text x="219.000" y="197.000" font-size="4.42" fill="#101418">01.01.2027</text>
 <path d="M258.000 195.800 L266.000 197.200 L266.000 190.800 L258.000 192.200 L258.000 195.800" fill="none" stroke="#101418" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="274.0" cy="194.0" r="1.8" fill="none" stroke="#101418" stroke-width=".3"/>
 <circle cx="274.0" cy="194.0" r="3.2" fill="none" stroke="#101418" stroke-width=".3"/>
@@ -214,4 +214,6 @@
 <path d="M274.000 198.500 L274.000 189.500" fill="none" stroke="#a03020" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 .7 .7 .7"/>
 <text x="14.000" y="196.000" font-size="4.42" fill="#101418">Tolerances not given: ISO 2768-m</text>
 <text x="14.000" y="190.600" font-size="4.42" fill="#101418">Edges without a note: broken 0.2 x 45°</text>
+<text x="14.000" y="185.200" font-size="4.42" fill="#101418">lower R15 93.83</text>
+<text x="14.000" y="179.800" font-size="4.42" fill="#101418">Upper R15 begins 93.68 from the right end,</text>
 </svg>

@@ -50,6 +50,9 @@ def read(a) -> None:
     print("cylinders and cones, point, axis, radius")
     for p in g.cylinders:
         print("  ", *(f"{q:10.4f}" for q in p))
+    print("corners")
+    for p in g.corners:
+        print("  ", *(f"{q:10.4f}" for q in p))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -58,7 +61,7 @@ def main(argv: list[str] | None = None) -> None:
     q = sub.add_parser("force", help="force on the sheet and on the handle for one sheet")
     q.add_argument("--material", choices=["aluminium", "steel", "stainless"], default="steel")
     q.add_argument("--t", type=float, default=0.8, help="thickness in mm")
-    q.add_argument("--width", type=float, default=60.2, help="width of the strip in mm, at most 60.2")
+    q.add_argument("--width", type=float, default=60.2, help="width of the strip in mm, at most 60.2, it lies at the outer end of the lower blade")
     q.set_defaults(run=force)
     q = sub.add_parser("check", help="gaps, dead centre and collisions of both designs")
     q.add_argument("--step", type=float, default=5.0, help="degrees between two positions")
