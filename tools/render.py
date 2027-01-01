@@ -1,7 +1,7 @@
 """A small ray tracer for triangle meshes: soft light, shadows, reflections, wood and denim. No graphics card needed.
 
 python tools/render.py still OUT.jpg [WIDTH] [view]      one picture, views are in VIEWS
-python tools/render.py film NAME DIR [WIDTH]             frames of a film (turn, cut, explode), finished frames are kept
+The films are in tools/films.py.
 
 World: X to the right (the handle), Y away from the front side, Z up, millimetres.
 """
@@ -527,14 +527,14 @@ def sheet(m: lk.Linkage, lever: float, t=1.5, fallen=0.0, x0=-75.5, x1=lk.LOWER_
 
 
 VIEWS = {
-    "front": (((38, -120, 92), 1500, 24, 20), .178), "back": (((20, -120, 88), 1500, 214, 22), .178),
-    "side": (((5, -120, 62), 1500, 0, 6), .215), "cut": (((-35, -115, 48), 1500, 222, 32), .095),
+    "front": (((36, -120, 126), 1500, 26, 19), .262), "back": (((30, -120, 126), 1500, 206, 19), .262),
+    "side": (((36, -120, 126), 1500, 0, 6), .262), "cut": (((-35, -115, 48), 1500, 222, 32), .095),
     "explode": (((0, -140, 62), 1900, 42, 26), .235),
 }
 
 
 def main():
-    if sys.argv[1] == "still":
+    if len(sys.argv) > 2 and sys.argv[1] == "still":
         out, w = Path(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1200
         name = sys.argv[4] if len(sys.argv) > 4 else "front"
         lever = math.radians(float(sys.argv[5]) if len(sys.argv) > 5 else 12)
@@ -544,9 +544,8 @@ def main():
         g = scene(lever, None if name == "explode" else sheet(m, lever), 1.0 if name == "explode" else 0.0, lift=0 if name == "explode" else 6.5)
         out.parent.mkdir(parents=True, exist_ok=True)
         picture(g, view, w, w * 2 // 3, zoom, spp, 1 if spp < 8 else 2).save(out, **({"quality": 93, "subsampling": 0} if out.suffix == ".jpg" else {}))
-        return
-    from films import frames
-    frames(sys.argv[2], Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 1000)
+    else:
+        raise SystemExit(__doc__)
 
 
 if __name__ == "__main__":
