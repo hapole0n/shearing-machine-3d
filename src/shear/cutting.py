@@ -92,13 +92,15 @@ def work(loads: list[Load], m: Linkage) -> tuple[float, float]:
 
 def thickest(m: Linkage, material: Material, hand: float = HAND, width: float | None = None, inner: bool = False) -> float:
     """Thickest sheet, in steps of 0.1 mm, that one arm parts. A narrow strip lies at the outer or at the inner end of the edge."""
-    best = 0.0
-    for t in np.arange(0.1, 6.01, 0.1):
-        s = Sheet(material, float(t))
+    def enough(tenths: int) -> bool:
+        s = Sheet(material, tenths / 10)
         if width is not None:
-            s = Sheet(material, float(t), s.x0, s.x0 + width) if inner else Sheet(material, float(t), s.x1 - width, s.x1)
+            s = Sheet(material, s.t, s.x0, s.x0 + width) if inner else Sheet(material, s.t, s.x1 - width, s.x1)
         loads = stroke(m, s, 441)
-        if max(q.hand for q in loads) > hand or loads[-1].cut < 1:
-            break
-        best = float(t)
-    return round(best, 1)
+        return max(q.hand for q in loads) <= hand and loads[-1].cut == 1
+
+    low, high = 0, 60                                      # the force grows with the thickness, so halving finds the limit
+    while high - low > 1:
+        middle = (low + high) // 2
+        low, high = (middle, high) if enough(middle) else (low, middle)
+    return low / 10

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import cache
 
 import cadquery as cq
 
@@ -28,6 +29,17 @@ class Item:
     label: str                                 # line in the bill of materials
     shape: cq.Shape
     moves_with: str                            # base, lever, blade, link, hold_down
+
+
+@cache
+def _part(name: str, d: Design) -> cq.Shape:
+    """Every part is built once for a design, afterwards it is only moved."""
+    return parts.PARTS[name](d).val()
+
+
+@cache
+def _small(kind: str, length: float = 0.0) -> cq.Shape:
+    return parts.bolt(length).val() if kind == "bolt" else getattr(parts, kind)().val()
 
 
 def _loc(x_axis, y_axis, origin) -> cq.Location:
@@ -67,7 +79,7 @@ def machine(d: Design = CORRECTED, lever: float = 0.0, sheet: float = 0.0) -> li
     out = []
     names = {"base": "Base", "lower_blade": "Lower blade", "blade": "Upper blade", "lever": "Lever with channel", "handle": "Handle", "hold_down": "Hold-down"}
     for n, loc in where.items():
-        s = parts.PARTS[n](d).val().located(loc)
+        s = _part(n, d).located(loc)
         m = n
         if n == "blade":
             s = turned(s, p.blade, lk.BLADE_PIVOT)
@@ -83,7 +95,7 @@ def machine(d: Design = CORRECTED, lever: float = 0.0, sheet: float = 0.0) -> li
     c, s_ = math.cos(t), math.sin(t)
     hx, hy = 14.4384, 68.2603
     ox, oy = p.top[0] - (c * hx - s_ * hy), p.top[1] - (s_ * hx + c * hy)
-    out.append(Item("link", "link", "Link", parts.link(d).val().located(_flat(c, s_, 124.7656, oy, -ox)), "link"))
+    out.append(Item("link", "link", "Link", _part("link", d).located(_flat(c, s_, 124.7656, oy, -ox)), "link"))
 
     pivot, lp = lk.BLADE_PIVOT, lk.LEVER_PIVOT
     grip = lk.turn(lk.HANDLE_BOLT, lk.LEVER_PIVOT, lever)
@@ -98,13 +110,12 @@ def machine(d: Design = CORRECTED, lever: float = 0.0, sheet: float = 0.0) -> li
         ("lower blade 2", (-50.2619, 13.0751), 142.8906, 35, 142.8906, 121.8297 + e, "base"),
         ("hold-down", (-100.0, 123.0751), 141.7697 + e, d.long_bolt, 118.7656, 100.8906, "base"),
     ]
-    b, n, w = {q: parts.bolt(q).val() for q in {35, d.link_bolt, d.long_bolt}}, parts.nut().val(), parts.washer().val()
     for label, (x, z), head, length, xw, xn, m in bolts:
         at = lambda px, x=x, z=z: _loc((0, 0, 1), (0, 1, 0), (px, z, -x))  # noqa: E731, the axis of the bolt points to the back
         axis = at(head, *d.hold_bolt) if label == "hold-down" else at(head)
-        out.append(Item(f"bolt {label}", "bolt", f"Bolt ISO 4762 M10 x {length}", b[length].located(axis), m))
-        out.append(Item(f"washer {label}", "washer", "Washer ISO 7090, 10", w.located(at(xw)), m))
-        out.append(Item(f"nut {label}", "nut", "Nut ISO 4034 M10", n.located(at(xn)), m))
+        out.append(Item(f"bolt {label}", "bolt", f"Bolt ISO 4762 M10 x {length}", _small("bolt", length).located(axis), m))
+        out.append(Item(f"washer {label}", "washer", "Washer ISO 7090, 10", _small("washer").located(at(xw)), m))
+        out.append(Item(f"nut {label}", "nut", "Nut ISO 4034 M10", _small("nut").located(at(xn)), m))
     return out
 
 
